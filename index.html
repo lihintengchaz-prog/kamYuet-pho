@@ -1,0 +1,1224 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="description" content="金越越南河粉 — 自 2008 年，澳門在地越式料理專家。超過 400 款正宗華僑風味，每日新鮮熬煮牛骨湯。">
+    <meta property="og:title" content="金越越南河粉 | THE ART OF PHO">
+    <meta property="og:description" content="自 2008 年，澳門在地越式料理專家。超過 400 款正宗華僑風味，每日新鮮熬煮牛骨湯。">
+    <meta property="og:type" content="website">
+    <meta property="og:image" content="logo.jpg">
+    <meta property="og:locale" content="zh_Hant_MO">
+    <title>金越越南河粉 | THE ART OF PHO</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@800;900&family=Noto+Sans+TC:wght@300;500;900&family=Playfair+Display:ital,wght@1,700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        :root {
+            --apple-dark: #000000;
+            --apple-pure-white: #ffffff;
+            --haidilao-red: #DC2626;      
+            --haidilao-red-glow: rgba(220, 38, 38, 0.2);
+            --mfood-orange: #FF5A00;      
+            --mfood-glow: rgba(255, 90, 0, 0.25);
+            --gold-premium: #F59E0B;      
+            --card-glass: rgba(12, 12, 15, 0.95); 
+            --card-border: rgba(255, 255, 255, 0.12); 
+            --text-light: #ffffff;                    
+            --transition-smooth: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Noto Sans TC', 'Montserrat', sans-serif;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            background-color: var(--apple-dark);
+        }
+
+        body {
+            background-color: var(--apple-dark);
+            color: var(--text-light);
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* 
+         * 背景圖採用 body::before 偽元素，而非直接掛在 body 上。
+         * 原因：background-attachment: fixed 在 iOS Safari 及 Android Chrome 上不被支援，
+         * 會導致背景圖在手機上完全消失。改用 position: fixed 的偽元素後，
+         * 所有裝置皆可正常顯示覆蓋全屏的背景圖。
+         */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            background: linear-gradient(rgba(0, 0, 0, 0.45), rgba(0, 0, 0, 0.75)), url('背景.jpg') center 42% / cover no-repeat;
+            /* 確保 iOS 上渲染正常 */
+            -webkit-transform: translate3d(0, 0, 0);
+            transform: translate3d(0, 0, 0);
+            will-change: transform;
+            pointer-events: none;
+        }
+
+        /* --- Apple 懸浮玻璃導航欄 --- */
+        header {
+            background-color: rgba(10, 10, 12, 0.85);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            padding: 1rem 8%;
+            padding-top: calc(1rem + env(safe-area-inset-top, 0px));
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .logo-area {
+            display: flex;
+            align-items: center;
+            height: 42px; 
+        }
+
+        .logo-img {
+            height: 100%;
+            width: auto;
+            object-fit: contain;
+            border-radius: 6px; 
+        }
+
+        nav {
+            display: flex;
+            align-items: center;
+        }
+
+        nav a {
+            color: rgba(255, 255, 255, 0.75); 
+            text-decoration: none;
+            margin-left: 2.5rem;
+            font-size: 0.9rem;
+            font-weight: 600;
+            transition: var(--transition-smooth);
+        }
+
+        nav a:hover {
+            color: var(--apple-pure-white);
+        }
+
+        /* --- 頂級電影感 Hero 舞台 --- */
+        .hero {
+            height: 100vh;
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 0 5%;
+            background: transparent;
+            position: relative;
+            backdrop-filter: blur(2px);
+            -webkit-backdrop-filter: blur(2px);
+        }
+
+        .hero-tagline, .hero h1, .cta-btn-group {
+            animation: appleFadeInUp 1.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+            opacity: 0;
+        }
+
+        .hero-tagline {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            color: var(--apple-pure-white); 
+            font-style: italic;
+            margin-bottom: 1.2rem;
+            letter-spacing: 4px;
+            text-shadow: 0 2px 8px rgba(0, 0, 0, 0.6);
+            animation-delay: 0.2s;
+        }
+
+        .hero h1 {
+            font-size: 5.4rem;
+            font-weight: 900;
+            letter-spacing: -1px;
+            line-height: 1.25;
+            margin-bottom: 3.5rem;
+            color: var(--apple-pure-white);
+            text-shadow: 0 4px 15px rgba(0, 0, 0, 0.95),
+                         0 2px 4px rgba(0, 0, 0, 0.8);
+            animation-delay: 0.4s;
+        }
+
+        .hero h1 span {
+            display: block;
+            margin-top: 0.6rem;
+            font-size: 5rem;
+            color: var(--apple-pure-white);
+        }
+
+        .cta-btn-group {
+            display: flex;
+            gap: 1.5rem;
+            z-index: 10;
+            animation-delay: 0.6s;
+        }
+
+        .btn-apple {
+            padding: 1.1rem 2.6rem;
+            border-radius: 50px;
+            font-size: 1rem;
+            font-weight: 600;
+            text-decoration: none;
+            transition: var(--transition-smooth);
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .btn-apple-primary {
+            background-color: #1A73E8; 
+            color: var(--apple-pure-white);
+            box-shadow: 0 8px 25px rgba(26, 115, 232, 0.4);
+        }
+
+        .btn-apple-primary:hover {
+            background-color: #1557b0;
+            transform: translateY(-3px);
+            box-shadow: 0 12px 30px rgba(26, 115, 232, 0.6);
+        }
+
+        .btn-apple-secondary {
+            background-color: rgba(255, 255, 255, 0.12);
+            color: var(--apple-pure-white);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            backdrop-filter: blur(10px);
+        }
+
+        .btn-apple-secondary:hover {
+            background-color: rgba(255, 255, 255, 0.22);
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(255, 255, 255, 0.15);
+        }
+
+        @keyframes appleFadeInUp {
+            0% { opacity: 0; transform: translateY(40px); }
+            100% { opacity: 1; transform: translateY(0); }
+        }
+
+        /* --- 橫向區塊通用佈局 --- */
+        section {
+            padding: 10rem 8%;
+            max-width: 1600px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 5;
+            backdrop-filter: blur(6px) brightness(65%);
+            -webkit-backdrop-filter: blur(6px) brightness(65%);
+        }
+
+        .section-label {
+            color: var(--haidilao-red);
+            font-size: 0.95rem;
+            font-weight: 900;
+            text-transform: uppercase;
+            letter-spacing: 4px;
+            margin-bottom: 0.8rem;
+            text-align: center;
+        }
+
+        .section-title {
+            font-size: 3.5rem;
+            font-weight: 900;
+            text-align: center;
+            margin-bottom: 5rem;
+            letter-spacing: -1px;
+            color: var(--apple-pure-white);
+        }
+
+        /* --- 品牌故事 --- */
+        .story-bento-grid {
+            display: grid;
+            grid-template-columns: 1.2fr 0.8fr; 
+            gap: 2.5rem;
+        }
+
+        .bento-card {
+            background-color: var(--card-glass); 
+            border: 1px solid var(--card-border);
+            border-radius: 32px;
+            padding: 4.5rem 3.5rem;
+            transition: var(--transition-smooth);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .bento-card:hover {
+            transform: translateY(-6px);
+            border-color: var(--haidilao-red);
+            box-shadow: 0 20px 40px var(--haidilao-red-glow);
+        }
+
+        .bento-card h3 {
+            font-size: 2.4rem;
+            font-weight: 900;
+            margin-bottom: 1.5rem;
+            color: var(--apple-pure-white);
+        }
+
+        .bento-card p {
+            color: var(--apple-pure-white); 
+            font-size: 1.1rem;
+            line-height: 1.8;
+            opacity: 0.9;
+        }
+
+        .bento-highlight {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 3.8rem;
+            font-weight: 900;
+            color: var(--haidilao-red); 
+            margin-bottom: 0.5rem;
+            display: block;
+        }
+
+        /* --- mFood 外賣專欄 --- */
+        .delivery-bento-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 2rem;
+        }
+
+        .delivery-hud-card {
+            background: rgba(255, 90, 0, 0.03);
+            border: 1px solid rgba(255, 90, 0, 0.2);
+            border-radius: 24px;
+            padding: 3rem 2.5rem;
+            text-decoration: none;
+            color: var(--apple-pure-white);
+            transition: var(--transition-smooth);
+            position: relative;
+        }
+
+        .delivery-hud-card:hover {
+            background: rgba(255, 90, 0, 0.12);
+            border-color: var(--mfood-orange);
+            transform: translateY(-8px);
+            box-shadow: 0 15px 35px var(--mfood-glow);
+        }
+
+        .delivery-hud-card h4 {
+            font-size: 1.6rem;
+            font-weight: 900;
+            margin-bottom: 0.6rem;
+        }
+
+        .delivery-hud-card p {
+            color: #E4E4E7;
+            font-size: 1rem;
+            opacity: 0.8;
+        }
+
+        /* --- 摺疊展開式電子餐牌 --- */
+        .menu-hint-text {
+            text-align: center;
+            font-size: 1.1rem;
+            color: var(--gold-premium);
+            margin-bottom: 2rem;
+            font-weight: 600;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        .tab-menu-center {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin-bottom: 3rem;
+            flex-wrap: wrap;
+        }
+
+        .tab-apple-btn {
+            background-color: rgba(15, 15, 20, 0.95);
+            border: 1px solid var(--card-border);
+            color: var(--apple-pure-white);
+            padding: 1rem 2.4rem;
+            border-radius: 40px;
+            cursor: pointer;
+            font-size: 1rem;
+            font-weight: 700;
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            transition: var(--transition-smooth);
+        }
+
+        .tab-apple-btn i {
+            font-size: 0.85rem;
+            transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+            animation: appleArrowBounce 2s infinite ease-in-out;
+        }
+
+        @keyframes appleArrowBounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(3px); }
+        }
+
+        .tab-apple-btn.active i {
+            transform: rotate(180deg); 
+            animation: none; 
+        }
+
+        .tab-apple-btn.active, .tab-apple-btn:hover {
+            background-color: var(--apple-pure-white);
+            color: var(--apple-dark);
+            box-shadow: 0 8px 25px rgba(255,255,255,0.3);
+            border-color: var(--apple-pure-white);
+        }
+
+        /* 下拉手風琴式卡片容器 */
+        .menu-expand-wrapper {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+            width: 100%;
+        }
+
+        .menu-expand-wrapper.is-open {
+            max-height: 3500px; 
+        }
+
+        .grid-menu {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 2rem;
+            padding: 2rem 0;
+        }
+
+        .card-menu {
+            background-color: var(--card-glass);
+            border: 1px solid var(--card-border);
+            border-radius: 20px;
+            padding: 2rem;
+            transition: var(--transition-smooth);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            opacity: 0;
+            transform: translateY(20px);
+        }
+
+        .menu-expand-wrapper.is-open .card-menu {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .card-menu:hover {
+            transform: translateY(-5px);
+            border-color: var(--haidilao-red);
+            box-shadow: 0 15px 35px var(--haidilao-red-glow);
+        }
+
+        .menu-header-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 0.8rem;
+            gap: 12px;
+        }
+
+        .menu-item-title {
+            font-size: 1.25rem;
+            font-weight: 900;
+            color: var(--apple-pure-white);
+            line-height: 1.4;
+        }
+
+        .menu-item-price {
+            font-size: 1.3rem;
+            font-weight: 900;
+            color: var(--gold-premium);
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        .menu-item-desc {
+            color: #E4E4E7;
+            font-size: 0.95rem;
+            line-height: 1.6;
+            opacity: 0.85;
+        }
+
+        /* --- 多門店位置 --- */
+        .wrapper-contact {
+            background-color: rgba(8, 8, 10, 0.98);
+            border: 1px solid var(--card-border);
+            border-radius: 40px;
+            padding: 4.5rem;
+            display: grid;
+            grid-template-columns: 1.1fr 0.9fr;
+            gap: 4rem;
+            align-items: flex-start;
+        }
+
+        .map-apple-frame {
+            height: 620px;
+            border-radius: 28px;
+            overflow: hidden;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.6);
+            border: 1px solid var(--card-border);
+            position: sticky;
+            top: 120px;
+        }
+
+        .map-apple-frame iframe {
+            width: 100%;
+            height: 100%;
+            border: 0;
+        }
+
+        .contact-content-info h3 {
+            font-size: 2.4rem;
+            font-weight: 900;
+            margin-bottom: 2rem;
+            letter-spacing: -1px;
+            color: var(--apple-pure-white);
+        }
+
+        .store-list-container {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .store-hud-card {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 20px;
+            padding: 2rem;
+            cursor: pointer;
+            transition: var(--transition-smooth);
+            position: relative;
+        }
+
+        .store-hud-card:hover, .store-hud-card.active {
+            background: rgba(255, 255, 255, 0.06);
+            border-color: var(--haidilao-red);
+            box-shadow: 0 10px 25px var(--haidilao-red-glow);
+        }
+
+        .store-card-title {
+            font-size: 1.4rem;
+            font-weight: 900;
+            color: var(--apple-pure-white);
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .store-card-address {
+            color: #E4E4E7;
+            font-size: 1.05rem;
+            line-height: 1.6;
+            margin-bottom: 1.5rem;
+        }
+
+        .store-btn-group {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .btn-hud-nav {
+            padding: 0.7rem 1.8rem;
+            border-radius: 30px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            text-decoration: none;
+            color: var(--apple-pure-white);
+            background-color: #1A73E8;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            box-shadow: 0 4px 15px rgba(26, 115, 232, 0.3);
+            transition: var(--transition-smooth);
+        }
+
+        .btn-hud-nav:hover {
+            background-color: #1557b0;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(26, 115, 232, 0.5);
+        }
+
+        /* 頁腳 */
+        footer {
+            background-color: #020204;
+            padding: 4rem 8%;
+            text-align: center;
+            color: rgba(255,255,255,0.4);
+            font-size: 0.9rem;
+            border-top: 1px solid var(--card-border);
+        }
+
+        /* RWD */
+        @media (max-width: 1024px) {
+            .hero h1 { font-size: 3.5rem; }
+            .hero h1 span { font-size: 3rem; }
+            .story-bento-grid { grid-template-columns: 1fr; }
+            .wrapper-contact { grid-template-columns: 1fr; padding: 2.5rem; gap: 3rem; }
+            .map-apple-frame { height: 380px; position: relative; top: 0; }
+        }
+
+        @media (max-width: 768px) {
+            header { flex-direction: column; gap: 0.8rem; text-align: center; padding: 1rem 4%; }
+            nav { flex-wrap: wrap; justify-content: center; }
+            nav a { margin: 0.3rem 0.6rem; font-size: 0.85rem; }
+            .logo-area { height: 36px; }
+            .section-title { font-size: 2.2rem; }
+            .section-label { font-size: 0.8rem; letter-spacing: 3px; }
+            .hero { height: 100vh; min-height: -webkit-fill-available; }
+            .hero h1 { font-size: 2.4rem; }
+            .hero h1 span { font-size: 2.2rem; }
+            .hero-tagline { font-size: 1.1rem; letter-spacing: 2px; }
+            .cta-btn-group { flex-direction: column; align-items: center; gap: 1rem; }
+            .btn-apple { padding: 0.9rem 2rem; font-size: 0.95rem; width: 100%; max-width: 280px; justify-content: center; }
+            .story-bento-grid { grid-template-columns: 1fr; padding: 0 4%; }
+            .bento-card { padding: 1.8rem; }
+            .bento-card h3 { font-size: 1.3rem; }
+            .delivery-bento-grid { grid-template-columns: 1fr; padding: 0 4%; }
+            .delivery-hud-card { padding: 1.5rem; }
+            .delivery-hud-card h4 { font-size: 1.2rem; }
+            .tab-menu-center { flex-direction: column; align-items: stretch; padding: 0 4%; }
+            .tab-apple-btn { width: 100%; justify-content: space-between; padding: 1rem 1.5rem; }
+            .menu-expand-wrapper { padding: 0 4%; }
+            .grid-menu { grid-template-columns: 1fr; }
+            .menu-item-title { font-size: 1.1rem; }
+            .wrapper-contact { grid-template-columns: 1fr; padding: 1.5rem; gap: 2rem; border-radius: 24px; }
+            .map-apple-frame { height: 280px; position: relative; top: 0; border-radius: 18px; }
+            .contact-content-info h3 { font-size: 1.8rem; }
+            .store-hud-card { padding: 1.3rem; }
+            .store-card-title { font-size: 1.2rem; }
+            .store-card-address { font-size: 0.95rem; }
+            footer { padding: 2.5rem 5%; font-size: 0.8rem; }
+        }
+
+        /* 小螢幕手機專用 (480px 以下) */
+        @media (max-width: 480px) {
+            header { padding: 0.8rem 4%; }
+            nav a { margin: 0.2rem 0.4rem; font-size: 0.78rem; }
+            .hero h1 { font-size: 1.8rem; }
+            .hero h1 span { font-size: 1.6rem; }
+            .hero-tagline { font-size: 0.95rem; }
+            .section-title { font-size: 1.8rem; }
+            .section-label { font-size: 0.7rem; }
+            .btn-apple { padding: 0.8rem 1.5rem; font-size: 0.85rem; }
+            .menu-item-title { font-size: 1rem; }
+            .menu-item-price { font-size: 1.1rem; }
+            .menu-item-desc { font-size: 0.85rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo-area">
+            <img src="logo.jpg" alt="金越 Logo" class="logo-img">
+        </div>
+        <nav>
+            <a href="#services">品牌故事</a>
+            <a href="#delivery">官方外賣</a>
+            <a href="#menu">特色餐牌</a>
+            <a href="#store">尋找門市</a>
+        </nav>
+    </header>
+
+    <section class="hero">
+        <span class="hero-tagline">The Art of Vietnamese Pho</span>
+        <h1>金越越南河粉。<span>原湯，原汁，原創。</span></h1>
+        <div class="cta-btn-group">
+            <a href="#menu" class="btn-apple btn-apple-secondary">特色餐牌</a>
+            <a href="#store" class="btn-apple btn-apple-primary">尋找門市導航</a>
+        </div>
+    </section>
+
+    <section id="services">
+        <div class="section-label">Since 2008 • Our Story</div>
+        <div class="section-title">一個信念，兩人堅守</div>
+        
+        <div class="story-bento-grid">
+            <div class="bento-card">
+                <span class="bento-highlight">18 年堅守</span>
+                <h3>從清晨的菜市場開始</h3>
+                <p>自 2008 年開始，我和太太每天的二人世界便是從清晨的菜市場開始。親自挑選當天最新鮮、最具品質的精選食材，這不僅是一份日常工作，更早已昇華為我們對每一位食客負責任的莊嚴承諾。這麼多年來，風雨無阻。</p>
+            </div>
+            
+            <div class="bento-card">
+                <span class="bento-highlight">400 款地道風味</span>
+                <h3>正宗華僑風味</h3>
+                <p>身為越南華僑，每天騎著穿梭摩托奔波於分店與食客之間。我們小小的鋪子如今已能提供超過 400 款完美融合澳門在地口胃的地道越式料理。用心熬好每一碗牛骨湯，是我們不變的靈魂。</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="delivery">
+        <div class="section-label" style="color: var(--mfood-orange); text-shadow: 0 0 10px var(--mfood-glow);">mFood Delivery</div>
+        <div class="section-title">官方外賣快線專區</div>
+        
+        <div class="delivery-bento-grid">
+            <a href="https://mpay.mfoodapp.com/#/share?id=202101201451137285714" target="_blank" class="delivery-hud-card">
+                <h4>東望洋新街店</h4>
+                <p>定威大廈地下分店 • 點擊前往 mFood 極速外賣下單</p>
+            </a>
+
+            <a href="https://mpay.mfoodapp.com/#/share?id=202101201801497555774" target="_blank" class="delivery-hud-card">
+                <h4>上葡京店 (路氹專送店)</h4>
+                <p>路氹射擊路綜合體2樓 • 覆蓋離島核心住宅及酒店</p>
+            </a>
+
+            <a href="https://mpay.mfoodapp.com/#/share?id=202011161801242151885" target="_blank" class="delivery-hud-card">
+                <h4>中富大廈店 (友誼店)</h4>
+                <p>友誼大馬路731號 • 皇朝商務區及中區精準直達</p>
+            </a>
+        </div>
+    </section>
+
+    <section id="menu">
+        <div class="section-label">The Menu</div>
+        <div class="section-title">原創餐牌 • 全部系列</div>
+        
+        <p class="menu-hint-text">👇 點擊以下類別展開隱藏餐牌</p>
+
+        <div class="tab-menu-center">
+            <button class="tab-apple-btn" data-target="pho-soup">招牌湯粉類 <i class="fa-solid fa-chevron-down"></i></button>
+            <button class="tab-apple-btn" data-target="pho-cold">特色撈檬類 <i class="fa-solid fa-chevron-down"></i></button>
+            <button class="tab-apple-btn" data-target="rice">經典飯類 <i class="fa-solid fa-chevron-down"></i></button>
+            <button class="tab-apple-btn" data-target="bread">法包與農夫包 <i class="fa-solid fa-chevron-down"></i></button>
+            <button class="tab-apple-btn" data-target="snacks">特色小食與蔬菜 <i class="fa-solid fa-chevron-down"></i></button>
+            <button class="tab-apple-btn" data-target="drinks">特調飲品與甜品 <i class="fa-solid fa-chevron-down"></i></button>
+        </div>
+
+        <div class="menu-expand-wrapper" id="menuDrawer">
+            <div class="grid-menu" id="menuGridContainer">
+                <div class="card-menu" data-category="pho-soup">
+                    <div class="menu-header-row"><span class="menu-item-title">特別火車頭湯粉</span><span class="menu-item-price">$95</span></div>
+                    <p class="menu-item-desc">集結生牛肉、熟牛腩、彈牙牛丸、爽脆牛肚與香滑牛筋，一碗嚐盡牛肉極致層次。</p>
+                </div>
+                <div class="card-menu" data-category="pho-soup">
+                    <div class="menu-header-row"><span class="menu-item-title">生熟牛肉湯粉</span><span class="menu-item-price">$88</span></div>
+                    <p class="menu-item-desc">精選薄切生牛肉與慢滷熟牛腩雙重組合，沖入高湯完美鎖鮮。</p>
+                </div>
+                <div class="card-menu" data-category="pho-soup">
+                    <div class="menu-header-row"><span class="menu-item-title">牛筋腩湯粉 (澳洲和牛)</span><span class="menu-item-price">$100</span></div>
+                    <p class="menu-item-desc">頂級澳洲和牛搭配滑嫩牛筋，文火慢燉至軟爛入味。</p>
+                </div>
+                <div class="card-menu" data-category="pho-soup">
+                    <div class="menu-header-row"><span class="menu-item-title">燒牛肉湯粉 (澳洲和牛)</span><span class="menu-item-price">$118</span></div>
+                    <p class="menu-item-desc">炙燒澳洲和牛片逼出油香，融入湯底香氣撲鼻。</p>
+                </div>
+                <div class="card-menu" data-category="pho-soup">
+                    <div class="menu-header-row"><span class="menu-item-title">越式燒牛仔骨湯粉</span><span class="menu-item-price">$118</span></div>
+                    <p class="menu-item-desc">帶骨牛仔骨富含焦香肉汁，與清甜湯頭完美交融。</p>
+                </div>
+                <div class="card-menu" data-category="pho-soup">
+                    <div class="menu-header-row"><span class="menu-item-title">越式紅酒燉牛尾湯粉</span><span class="menu-item-price">$78</span></div>
+                    <p class="menu-item-desc">法式紅酒燉煮手法，牛尾濃郁軟糯，湯頭厚重香濃。</p>
+                </div>
+                <div class="card-menu" data-category="pho-soup">
+                    <div class="menu-header-row"><span class="menu-item-title">順化牛肉湯粉</span><span class="menu-item-price">$88</span></div>
+                    <p class="menu-item-desc">香辣開胃的傳統順化風味，特殊辛香料層次分明。</p>
+                </div>
+                <div class="card-menu" data-category="pho-soup">
+                    <div class="menu-header-row"><span class="menu-item-title">咖哩牛腩湯粉</span><span class="menu-item-price">$88</span></div>
+                    <p class="menu-item-desc">南洋風情微辣咖哩，香濃稠密裹滿每一根粉條。</p>
+                </div>
+                <div class="card-menu" data-category="pho-soup">
+                    <div class="menu-header-row"><span class="menu-item-title">咖哩牛雜湯粉</span><span class="menu-item-price">$98</span></div>
+                    <p class="menu-item-desc">經典必食推薦，洗練乾淨的牛雜在老咖哩中越燉越香。</p>
+                </div>
+                <div class="card-menu" data-category="pho-soup">
+                    <div class="menu-header-row"><span class="menu-item-title">香茅椰子雞湯粉</span><span class="menu-item-price">$98</span></div>
+                    <p class="menu-item-desc">清甜椰子水融合香茅熬煮，雞肉極致鮮嫩滑口。</p>
+                </div>
+                <div class="card-menu" data-category="pho-soup">
+                    <div class="menu-header-row"><span class="menu-item-title">越式海鮮冬陰公湯粉</span><span class="menu-item-price">$88</span></div>
+                    <p class="menu-item-desc">酸辣帶勁，鮮蝦、魷魚等海鮮精華全面解鎖。</p>
+                </div>
+                <div class="card-menu" data-category="pho-soup">
+                    <div class="menu-header-row"><span class="menu-item-title">越式海鮮喇沙湯粉</span><span class="menu-item-price">$85</span></div>
+                    <p class="menu-item-desc">濃郁椰奶夾雜南洋蝦膏香氣，回甘微辣。</p>
+                </div>
+                <div class="card-menu" data-category="pho-soup">
+                    <div class="menu-header-row"><span class="menu-item-title">越式海南雞湯粉 (配牛骨湯)</span><span class="menu-item-price">$75</span></div>
+                    <p class="menu-item-desc">滑嫩無骨海南雞，搭配招牌清甜純牛骨清湯。</p>
+                </div>
+                <div class="card-menu" data-category="pho-soup">
+                    <div class="menu-header-row"><span class="menu-item-title">香茅燒雞扒湯粉</span><span class="menu-item-price">$78</span></div>
+                    <p class="menu-item-desc">現烤外皮焦脆雞扒，肉質多汁飽滿。</p>
+                </div>
+                <div class="card-menu" data-category="pho-soup">
+                    <div class="menu-header-row"><span class="menu-item-title">胡椒豬肚雞湯粉</span><span class="menu-item-price">$83</span></div>
+                    <p class="menu-item-desc">濃白胡椒香氣暖胃驅寒，豬肚爽脆雞肉嫩。</p>
+                </div>
+                <div class="card-menu" data-category="pho-soup">
+                    <div class="menu-header-row"><span class="menu-item-title">麻辣雞湯粉</span><span class="menu-item-price">$75</span></div>
+                    <p class="menu-item-desc">秘製越式麻辣，椒香刺激，極致過癮。</p>
+                </div>
+                <div class="card-menu" data-category="pho-soup">
+                    <div class="menu-header-row"><span class="menu-item-title">越式豬軟骨湯粉</span><span class="menu-item-price">$80</span></div>
+                    <p class="menu-item-desc">軟骨熬至近乎透明膠質，入口即化。</p>
+                </div>
+                <div class="card-menu" data-category="pho-soup">
+                    <div class="menu-header-row"><span class="menu-item-title">香茅燒豬頸肉 (分上) 湯粉</span><span class="menu-item-price">$83</span></div>
+                    <p class="menu-item-desc">分開呈放保持豬頸肉外皮絕對酥脆，層次分明。</p>
+                </div>
+                <div class="card-menu" data-category="pho-soup">
+                    <div class="menu-header-row"><span class="menu-item-title">香茅燒豬扒湯粉</span><span class="menu-item-price">$78</span></div>
+                    <p class="menu-item-desc">經典香茅醃製現炸，傳統南洋風味。</p>
+                </div>
+                <div class="card-menu" data-category="pho-soup">
+                    <div class="menu-header-row"><span class="menu-item-title">越式肉骨茶配湯粉</span><span class="menu-item-price">$90</span></div>
+                    <p class="menu-item-desc">濃郁藥材與當歸甘甜湯頭，排骨大塊過癮。</p>
+                </div>
+                <div class="card-menu" data-category="pho-soup">
+                    <div class="menu-header-row"><span class="menu-item-title">越式羊腩湯粉</span><span class="menu-item-price">$103</span></div>
+                    <p class="menu-item-desc">特選帶皮羊腩，皮Q肉嫩無羶味。</p>
+                </div>
+
+                <div class="card-menu" data-category="pho-cold">
+                    <div class="menu-header-row"><span class="menu-item-title">特別火車頭撈檬</span><span class="menu-item-price">$95</span></div>
+                    <p class="menu-item-desc">大滿貫豪華配料，拌入秘製酸甜魚露汁，清爽無比。</p>
+                </div>
+                <div class="card-menu" data-category="pho-cold">
+                    <div class="menu-header-row"><span class="menu-item-title">牛筋腩撈檬 (澳洲和牛)</span><span class="menu-item-price">$100</span></div>
+                    <p class="menu-item-desc">高端和牛牛腩與冷檬粉的奇妙碰撞。</p>
+                </div>
+                <div class="card-menu" data-category="pho-cold">
+                    <div class="menu-header-row"><span class="menu-item-title">燒牛肉撈檬 (澳洲和牛)</span><span class="menu-item-price">$118</span></div>
+                    <p class="menu-item-desc">炙燒澳洲和牛片，冷拌爽口。</p>
+                </div>
+                <div class="card-menu" data-category="pho-cold">
+                    <div class="menu-header-row"><span class="menu-item-title">越式燒牛仔骨撈檬</span><span class="menu-item-price">$118</span></div>
+                    <p class="menu-item-desc">惹味牛仔骨搭配清爽蔬菜絲與檬粉。</p>
+                </div>
+                <div class="card-menu" data-category="pho-cold">
+                    <div class="menu-header-row"><span class="menu-item-title">越式海南雞撈檬</span><span class="menu-item-price">$78</span></div>
+                    <p class="menu-item-desc">細嫩海南雞，酸甜開胃，夏季首選。</p>
+                </div>
+                <div class="card-menu" data-category="pho-cold">
+                    <div class="menu-header-row"><span class="menu-item-title">香茅燒雞扒撈檬</span><span class="menu-item-price">$80</span></div>
+                    <p class="menu-item-desc">香茅雞扒油脂完美拌入檬粉中。</p>
+                </div>
+                <div class="card-menu" data-category="pho-cold">
+                    <div class="menu-header-row"><span class="menu-item-title">越式豬軟骨蛋撈檬</span><span class="menu-item-price">$80</span></div>
+                    <p class="menu-item-desc">配上滑嫩煎蛋與入味豬軟骨。</p>
+                </div>
+                <div class="card-menu" data-category="pho-cold">
+                    <div class="menu-header-row"><span class="menu-item-title">香茅燒豬頸肉撈檬</span><span class="menu-item-price">$86</span></div>
+                    <p class="menu-item-desc">爽脆多汁的黃金燒豬頸肉，金越必點招牌。</p>
+                </div>
+                <div class="card-menu" data-category="pho-cold">
+                    <div class="menu-header-row"><span class="menu-item-title">香茅燒豬扒撈檬</span><span class="menu-item-price">$80</span></div>
+                    <p class="menu-item-desc">厚切燒豬扒，經典地道拌檬。</p>
+                </div>
+
+                <div class="card-menu" data-category="rice">
+                    <div class="menu-header-row"><span class="menu-item-title">牛腩飯 (澳洲和牛)</span><span class="menu-item-price">$100</span></div>
+                    <p class="menu-item-desc">慢火滷透的澳洲和牛牛腩，醬汁拌飯完美。</p>
+                </div>
+                <div class="card-menu" data-category="rice">
+                    <div class="menu-header-row"><span class="menu-item-title">燒牛肉飯 (澳洲和牛)</span><span class="menu-item-price">$118</span></div>
+                    <p class="menu-item-desc">精選炙燒和牛片，油脂浸潤飽滿米粒。</p>
+                </div>
+                <div class="card-menu" data-category="rice">
+                    <div class="menu-header-row"><span class="menu-item-title">越式燒牛仔骨飯</span><span class="menu-item-price">$118</span></div>
+                    <p class="menu-item-desc">惹味燒牛仔骨配熱騰騰香米飯。</p>
+                </div>
+                <div class="card-menu" data-category="rice">
+                    <div class="menu-header-row"><span class="menu-item-title">越式紅酒燉牛尾飯</span><span class="menu-item-price">$78</span></div>
+                    <p class="menu-item-desc">法式越代經典融合，紅酒牛尾汁拌飯神器。</p>
+                </div>
+                <div class="card-menu" data-category="rice">
+                    <div class="menu-header-row"><span class="menu-item-title">越式牛肉刺身飯</span><span class="menu-item-price">$78</span></div>
+                    <p class="menu-item-desc">極致新鮮安格斯薄切牛肉，微酸越式醬汁淋飯。</p>
+                </div>
+                <div class="card-menu" data-category="rice">
+                    <div class="menu-header-row"><span class="menu-item-title">越式啤酒燴牛肉飯</span><span class="menu-item-price">$88</span></div>
+                    <p class="menu-item-desc">必食推薦，麥香滲入牛肉，肉質軟嫩多汁。</p>
+                </div>
+                <div class="card-menu" data-category="rice">
+                    <div class="menu-header-row"><span class="menu-item-title">咖哩牛腩飯</span><span class="menu-item-price">$88</span></div>
+                    <p class="menu-item-desc">濃郁微辣南洋黃咖哩拌飯。</p>
+                </div>
+                <div class="card-menu" data-category="rice">
+                    <div class="menu-header-row"><span class="menu-item-title">咖哩牛雜飯</span><span class="menu-item-price">$98</span></div>
+                    <p class="menu-item-desc">老字號實力調配，香濃咖哩裹滿乾淨牛雜。</p>
+                </div>
+                <div class="card-menu" data-category="rice">
+                    <div class="menu-header-row"><span class="menu-item-title">越式海鮮冬陰公飯</span><span class="menu-item-price">$88</span></div>
+                    <p class="menu-item-desc">必食榜熱銷，酸辣冬陰公湯配香米飯。</p>
+                </div>
+                <div class="card-menu" data-category="rice">
+                    <div class="menu-header-row"><span class="menu-item-title">越式海南雞飯</span><span class="menu-item-price">$78</span></div>
+                    <p class="menu-item-desc">16年匠心無骨海南雞，搭配純正黃金雞油飯。</p>
+                </div>
+                <div class="card-menu" data-category="rice">
+                    <div class="menu-header-row"><span class="menu-item-title">香茅燒雞扒飯</span><span class="menu-item-price">$80</span></div>
+                    <p class="menu-item-desc">現烤外酥內嫩大雞扒飯。</p>
+                </div>
+                <div class="card-menu" data-category="rice">
+                    <div class="menu-header-row"><span class="menu-item-title">胡椒豬肚雞飯</span><span class="menu-item-price">$83</span></div>
+                    <p class="menu-item-desc">鮮甜胡椒豬肚雞配白飯。</p>
+                </div>
+                <div class="card-menu" data-category="rice">
+                    <div class="menu-header-row"><span class="menu-item-title">麻辣雞飯</span><span class="menu-item-price">$75</span></div>
+                    <p class="menu-item-desc">越式微麻椒香雞肉飯。</p>
+                </div>
+                <div class="card-menu" data-category="rice">
+                    <div class="menu-header-row"><span class="menu-item-title">越式豬軟骨蛋飯</span><span class="menu-item-price">$80</span></div>
+                    <p class="menu-item-desc">秘製醬滷豬軟骨配流心蛋。</p>
+                </div>
+                <div class="card-menu" data-category="rice">
+                    <div class="menu-header-row"><span class="menu-item-title">香茅燒豬頸肉飯</span><span class="menu-item-price">$83</span></div>
+                    <p class="menu-item-desc">外脆內彈牙黃金燒豬頸肉飯。</p>
+                </div>
+                <div class="card-menu" data-category="rice">
+                    <div class="menu-header-row"><span class="menu-item-title">香茅燒豬扒飯</span><span class="menu-item-price">$70</span></div>
+                    <p class="menu-item-desc">經濟實惠的招牌傳統燒豬扒飯。</p>
+                </div>
+                <div class="card-menu" data-category="rice">
+                    <div class="menu-header-row"><span class="menu-item-title">咖哩羊腩飯</span><span class="menu-item-price">$85</span></div>
+                    <p class="menu-item-desc">必食推薦，帶皮羊腩完美鎖住咖哩辛香。</p>
+                </div>
+                <div class="card-menu" data-category="rice">
+                    <div class="menu-header-row"><span class="menu-item-title">越式羊腩飯</span><span class="menu-item-price">$103</span></div>
+                    <p class="menu-item-desc">古法清燉紅燜越式帶皮羊腩飯。</p>
+                </div>
+                <div class="card-menu" data-category="rice">
+                    <div class="menu-header-row"><span class="menu-item-title">越式肉骨茶配白飯</span><span class="menu-item-price">$90</span></div>
+                    <p class="menu-item-desc">養生藥材大骨湯配白米飯。</p>
+                </div>
+                <div class="card-menu" data-category="rice">
+                    <div class="menu-header-row"><span class="menu-item-title">越式炒花甲飯</span><span class="menu-item-price">$78</span></div>
+                    <p class="menu-item-desc">惹味鮮活炒花甲，醬汁拌飯絕配。</p>
+                </div>
+                <div class="card-menu" data-category="rice">
+                    <div class="menu-header-row"><span class="menu-item-title">白米飯 (碗)</span><span class="menu-item-price">$15</span></div>
+                    <p class="menu-item-desc">精選上等絲苗米飯。</p>
+                </div>
+
+                <div class="card-menu" data-category="bread">
+                    <div class="menu-header-row"><span class="menu-item-title">越式法包配豬肉碎</span><span class="menu-item-price">$43</span></div>
+                    <p class="menu-item-desc">外皮酥脆法包夾入香炒地道豬肉碎。</p>
+                </div>
+                <div class="card-menu" data-category="bread">
+                    <div class="menu-header-row"><span class="menu-item-title">越式法包配烤豬扒</span><span class="menu-item-price">$43</span></div>
+                    <p class="menu-item-desc">傳統法包塞滿現烤香茅豬扒。</p>
+                </div>
+                <div class="card-menu" data-category="bread">
+                    <div class="menu-header-row"><span class="menu-item-title">越式法包配烤豬頸肉</span><span class="menu-item-price">$43</span></div>
+                    <p class="menu-item-desc">必食推薦，酥脆法包與爽脆豬頸肉的極致結合。</p>
+                </div>
+                <div class="card-menu" data-category="bread">
+                    <div class="menu-header-row"><span class="menu-item-title">越式法包配牛肉碎</span><span class="menu-item-price">$43</span></div>
+                    <p class="menu-item-desc">法包夾秘製調味安格斯牛肉碎。</p>
+                </div>
+                <div class="card-menu" data-category="bread">
+                    <div class="menu-header-row"><span class="menu-item-title">農夫大包配咖哩羊腩</span><span class="menu-item-price">$89</span></div>
+                    <p class="menu-item-desc">巨大中空烘焙農夫包，內盛香濃咖哩羊腩。</p>
+                </div>
+                <div class="card-menu" data-category="bread">
+                    <div class="menu-header-row"><span class="menu-item-title">農夫大包配紅酒牛尾</span><span class="menu-item-price">$83</span></div>
+                    <p class="menu-item-desc">麵包沾滿濃郁紅酒牛尾汁，法越混血神作。</p>
+                </div>
+                <div class="card-menu" data-category="bread">
+                    <div class="menu-header-row"><span class="menu-item-title">農夫大包配咖哩牛雜</span><span class="menu-item-price">$100</span></div>
+                    <p class="menu-item-desc">大份量極致滿足，濃郁咖哩牛雜嵌入大包。</p>
+                </div>
+                <div class="card-menu" data-category="bread">
+                    <div class="menu-header-row"><span class="menu-item-title">燒豬頸肉雙蛋配法包</span><span class="menu-item-price">$55</span></div>
+                    <p class="menu-item-desc">香脆豬頸肉加兩隻流心荷包蛋配法包。</p>
+                </div>
+                <div class="card-menu" data-category="bread">
+                    <div class="menu-header-row"><span class="menu-item-title">燒豬扒雙蛋配法包</span><span class="menu-item-price">$55</span></div>
+                    <p class="menu-item-desc">烤香茅豬扒加雙蛋配酥脆法包。</p>
+                </div>
+                <div class="card-menu" data-category="bread">
+                    <div class="menu-header-row"><span class="menu-item-title">燒澳洲和牛牛肉雙蛋配法包</span><span class="menu-item-price">$75</span></div>
+                    <p class="menu-item-desc">豪奢級炙燒和牛與雙煎蛋的美味組合。</p>
+                </div>
+                <div class="card-menu" data-category="bread">
+                    <div class="menu-header-row"><span class="menu-item-title">燒牛仔骨雙蛋配法包</span><span class="menu-item-price">$83</span></div>
+                    <p class="menu-item-desc">帶骨牛仔骨加雙蛋配法包，肉汁充盈。</p>
+                </div>
+
+                <div class="card-menu" data-category="snacks">
+                    <div class="menu-header-row"><span class="menu-item-title">招牌水晶蝦春卷 (全蝦)</span><span class="menu-item-price">$33</span></div>
+                    <p class="menu-item-desc">薄如蟬翼米紙包裹整隻大鮮蝦與清爽生菜，必點小食。</p>
+                </div>
+                <div class="card-menu" data-category="snacks">
+                    <div class="menu-header-row"><span class="menu-item-title">香辣滷豬頸肉</span><span class="menu-item-price">$85</span></div>
+                    <p class="menu-item-desc">獨家滷汁慢熬，帶有微辣越式後勁。</p>
+                </div>
+                <div class="card-menu" data-category="snacks">
+                    <div class="menu-header-row"><span class="menu-item-title">越式牛肉刺身</span><span class="menu-item-price">$110</span></div>
+                    <p class="menu-item-desc">極高規格生牛肉切片，佐以魚露香草，鮮美無匹。</p>
+                </div>
+                <div class="card-menu" data-category="snacks">
+                    <div class="menu-header-row"><span class="menu-item-title">咖哩牛雜</span><span class="menu-item-price">$88</span></div>
+                    <p class="menu-item-desc">單點招牌牛雜，老味道醇厚濃郁。</p>
+                </div>
+                <div class="card-menu" data-category="snacks">
+                    <div class="menu-header-row"><span class="menu-item-title">越式醃雞腳 (小)</span><span class="menu-item-price">$48</span></div>
+                    <p class="menu-item-desc">酸辣爽脆開胃，去骨乾淨。</p>
+                </div>
+                <div class="card-menu" data-category="snacks">
+                    <div class="menu-header-row"><span class="menu-item-title">越式醃雞腳 (大)</span><span class="menu-item-price">$68</span></div>
+                    <p class="menu-item-desc">聚會必點大份量開胃爽脆酸辣雞腳。</p>
+                </div>
+                <div class="card-menu" data-category="snacks">
+                    <div class="menu-header-row"><span class="menu-item-title">蔥油餅</span><span class="menu-item-price">$35</span></div>
+                    <p class="menu-item-desc">外皮酥脆內層柔軟，蔥香撲鼻。</p>
+                </div>
+                <div class="card-menu" data-category="snacks">
+                    <div class="menu-header-row"><span class="menu-item-title">1/4 隻海南雞</span><span class="menu-item-price">$53</span></div>
+                    <p class="menu-item-desc">單點例牌嫩滑海南雞。</p>
+                </div>
+                <div class="card-menu" data-category="snacks">
+                    <div class="menu-header-row"><span class="menu-item-title">1/2 隻海南雞</span><span class="menu-item-price">$93</span></div>
+                    <p class="menu-item-desc">半隻無骨極致嫩滑海南雞切盤。</p>
+                </div>
+                <div class="card-menu" data-category="snacks">
+                    <div class="menu-header-row"><span class="menu-item-title">1 隻海南雞</span><span class="menu-item-price">$175</span></div>
+                    <p class="menu-item-desc">全隻宴客級招牌黃金嫩滑海南雞。</p>
+                </div>
+                <div class="card-menu" data-category="snacks">
+                    <div class="menu-header-row"><span class="menu-item-title">越式炒花甲</span><span class="menu-item-price">$90</span></div>
+                    <p class="menu-item-desc">大火鑊氣爆炒鮮活花甲，香料味濃郁。</p>
+                </div>
+                <div class="card-menu" data-category="snacks">
+                    <div class="menu-header-row"><span class="menu-item-title">生菜</span><span class="menu-item-price">$48</span></div>
+                    <p class="menu-item-desc">清脆爽口白灼生菜。</p>
+                </div>
+                <div class="card-menu" data-category="snacks">
+                    <div class="menu-header-row"><span class="menu-item-title">通菜</span><span class="menu-item-price">$73</span></div>
+                    <p class="menu-item-desc">經典蝦醬或清炒爽脆通菜。</p>
+                </div>
+                <div class="card-menu" data-category="snacks">
+                    <div class="menu-header-row"><span class="menu-item-title">娃娃菜</span><span class="menu-item-price">$53</span></div>
+                    <p class="menu-item-desc">清甜多汁上湯白灼娃娃菜。</p>
+                </div>
+                <div class="card-menu" data-category="snacks">
+                    <div class="menu-header-row"><span class="menu-item-title">芽菜</span><span class="menu-item-price">$48</span></div>
+                    <p class="menu-item-desc">河粉必配鮮甜清脆白芽菜。</p>
+                </div>
+
+                <div class="card-menu" data-category="drinks">
+                    <div class="menu-header-row"><span class="menu-item-title">泰國椰青</span><span class="menu-item-price">$36</span></div>
+                    <p class="menu-item-desc">原隻空運泰國椰青，汁清肉甜。</p>
+                </div>
+                <div class="card-menu" data-category="drinks">
+                    <div class="menu-header-row"><span class="menu-item-title">爆打檸檬茶</span><span class="menu-item-price">$33</span></div>
+                    <p class="menu-item-desc">現點現搥打，香氣濃烈解膩。</p>
+                </div>
+                <div class="card-menu" data-category="drinks">
+                    <div class="menu-header-row"><span class="menu-item-title">爆打香茅檸檬茶</span><span class="menu-item-price">$36</span></div>
+                    <p class="menu-item-desc">解鎖地道越式香茅草碰撞香檸風味。</p>
+                </div>
+                <div class="card-menu" data-category="drinks">
+                    <div class="menu-header-row"><span class="menu-item-title">爆打檸檬咖啡 (檸啡)</span><span class="menu-item-price">$32</span></div>
+                    <p class="menu-item-desc">微酸微苦，極具層次的前衛特調。</p>
+                </div>
+                <div class="card-menu" data-category="drinks">
+                    <div class="menu-header-row"><span class="menu-item-title">百香果檸檬茶</span><span class="menu-item-price">$30</span></div>
+                    <p class="menu-item-desc">熱帶果香 Susu 與香檸完美交融。</p>
+                </div>
+                <div class="card-menu" data-category="drinks">
+                    <div class="menu-header-row"><span class="menu-item-title">桔子檸檬茶</span><span class="menu-item-price">$30</span></div>
+                    <p class="menu-item-desc">傳統青桔金桔酸甜甘美。</p>
+                </div>
+                <div class="card-menu" data-category="drinks">
+                    <div class="menu-header-row"><span class="menu-item-title">檸檬益力多</span><span class="menu-item-price">$30</span></div>
+                    <p class="menu-item-desc">乳酸菌與青檸的清爽火花。</p>
+                </div>
+                <div class="card-menu" data-category="drinks">
+                    <div class="menu-header-row"><span class="menu-item-title">柚子益力多</span><span class="menu-item-price">$32</span></div>
+                    <p class="menu-item-desc">清香柚子蜜拌入雙倍益力多。</p>
+                </div>
+                <div class="card-menu" data-category="drinks">
+                    <div class="menu-header-row"><span class="menu-item-title">百香果益力多</span><span class="menu-item-price">$32</span></div>
+                    <p class="menu-item-desc">滿滿百香果肉與香甜益力多。</p>
+                </div>
+                <div class="card-menu" data-category="drinks">
+                    <div class="menu-header-row"><span class="menu-item-title">檸檬百香果益力多</span><span class="menu-item-price">$37</span></div>
+                    <p class="menu-item-desc">究極特調，大滿貫乳酸水果飲。</p>
+                </div>
+                <div class="card-menu" data-category="drinks">
+                    <div class="menu-header-row"><span class="menu-item-title">越南冰黑咖啡 (齋啡)</span><span class="menu-item-price">$25</span></div>
+                    <p class="menu-item-desc">正宗越南慢滴黑黑咖啡，醇厚微苦。</p>
+                </div>
+                <div class="card-menu" data-category="drinks">
+                    <div class="menu-header-row"><span class="menu-item-title">越南冰黑咖啡 (甜味)</span><span class="menu-item-price">$25</span></div>
+                    <p class="menu-item-desc">加入傳統煉奶與甜味調配，老西貢街頭風味。</p>
+                </div>
+                <div class="card-menu" data-category="drinks">
+                    <div class="menu-header-row"><span class="menu-item-title">橙汁</span><span class="menu-item-price">$30</span></div>
+                    <p class="menu-item-desc">100% 現榨純鮮橙汁。</p>
+                </div>
+                <div class="card-menu" data-category="drinks">
+                    <div class="menu-header-row"><span class="menu-item-title">澳門啤酒 (細瓶)</span><span class="menu-item-price">$30</span></div>
+                    <p class="menu-item-desc">冰鎮澳門在地清爽小麥啤酒。</p>
+                </div>
+                <div class="card-menu" data-category="drinks">
+                    <div class="menu-header-row"><span class="menu-item-title">龍眼冰</span><span class="menu-item-price">$30</span></div>
+                    <p class="menu-item-desc">滿滿龍眼果肉，清甜沁爽。</p>
+                </div>
+                <div class="card-menu" data-category="drinks">
+                    <div class="menu-header-row"><span class="menu-item-title">青檸梳打</span><span class="menu-item-price">$28</span></div>
+                    <p class="menu-item-desc">強勁氣泡激爽青檸冰飲。</p>
+                </div>
+                <div class="card-menu" data-category="drinks">
+                    <div class="menu-header-row"><span class="menu-item-title">越南新咖啡</span><span class="menu-item-price">$25</span></div>
+                    <p class="menu-item-desc">金越獨家新配方香滑冰咖啡。</p>
+                </div>
+                <div class="card-menu" data-category="drinks">
+                    <div class="menu-header-row"><span class="menu-item-title">綠青大菜糕</span><span class="menu-item-price">$25</span></div>
+                    <p class="menu-item-desc">澳門在地經典甜品，清甜爽口。</p>
+                </div>
+                <div class="card-menu" data-category="drinks">
+                    <div class="menu-header-row"><span class="menu-item-title">奧利奧木糠布丁</span><span class="menu-item-price">$30</span></div>
+                    <p class="menu-item-desc">融合 Oreo 碎片的葡式傳統木糠甜點。</p>
+                </div>
+                <div class="card-menu" data-category="drinks">
+                    <div class="menu-header-row"><span class="menu-item-title">焦糖布丁</span><span class="menu-item-price">$30</span></div>
+                    <p class="menu-item-desc">絲滑細嫩，焦糖微苦帶甜。</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="store">
+        <div class="section-label">Our Locations</div>
+        <div class="section-title">精準定位，一鍵直達。</div>
+
+        <div class="wrapper-contact">
+            <div class="map-apple-frame">
+                <iframe 
+                    id="appleMapFrame"
+                    src="https://www.google.com/maps/place/%E9%87%91%E8%B6%8A%E8%B6%8A%E5%8D%97%E7%89%9B%E8%82%89%E7%B2%89(%E6%9D%B1%E6%9C%9B%E6%B4%8B%E5%BA%97)/@22.1942741,113.5429556,1017m/data=!3m2!1e3!4b1!4m6!3m5!1s0x34017ae631217517:0xfe2c55ad45cb23ad!8m2!3d22.1942692!4d113.5455305!16s%2Fg%2F11cspf2v6c?entry=ttu&g_ep=EgoyMDI2MDUyMC4wIKXMDSoASAFQAw%3D%3D" 
+                    allowfullscreen="" 
+                    loading="lazy" 
+                    referrerpolicy="no-referrer-when-downgrade">
+                </iframe>
+            </div>
+
+            <div class="contact-content-info">
+                <h3>KAM YUET PHO</h3>
+                
+                <div class="store-list-container">
+                    <div class="store-hud-card active" data-map-url="https://www.google.com/maps/place/%E9%87%91%E8%B6%8A%E8%B6%8A%E5%8D%97%E7%89%9B%E8%82%89%E7%B2%89(%E6%9D%B1%E6%9C%9B%E6%B4%8B%E5%BA%97)/@22.1942741,113.5429556,1017m/data=!3m2!1e3!4b1!4m6!3m5!1s0x34017ae631217517:0xfe2c55ad45cb23ad!8m2!3d22.1942692!4d113.5455305!16s%2Fg%2F11cspf2v6c?entry=ttu&g_ep=EgoyMDI2MDUyMC4wIKXMDSoASAFQAw%3D%3D">
+                        <div class="store-card-title">東望洋新街店</div>
+                        <div class="store-card-address">東望洋新街206號定威大廈地下</div>
+                        <div class="store-btn-group">
+                            <a href="https://www.google.com/maps/place/%E9%87%91%E8%B6%8A%E8%B6%8A%E5%8D%97%E7%89%9B%E8%82%89%E7%B2%89(%E6%9D%B1%E6%9C%9B%E6%B4%8B%E5%BA%97)/@22.1942741,113.5429556,1017m/data=!3m2!1e3!4b1!4m6!3m5!1s0x34017ae631217517:0xfe2c55ad45cb23ad!8m2!3d22.1942692!4d113.5455305!16s%2Fg%2F11cspf2v6c?entry=ttu&g_ep=EgoyMDI2MDUyMC4wIKXMDSoASAFQAw%3D%3D" target="_blank" class="btn-hud-nav">
+                                Google 地圖導航
+                            </a>
+                        </div>
+                    </div>
+
+                    <div class="store-hud-card" data-map-url="https://www.google.com/maps/place/%E4%B8%8A%E8%91%A1%E4%BA%AC/@22.1445347,113.5699822,1018m/data=!3m1!1e3!4m9!3m8!1s0x34016ffd4caa184b:0xf05ff2c3c3053c06!5m2!4m1!1i2!8m2!3d22.1445298!4d113.5725571!16s%2Fg%2F11fhvx8yqy?entry=ttu&g_ep=EgoyMDI2MDUyMC4wIKXMDSoASAFQAw%3D%3D">
+                        <div class="store-card-title">上葡京店 (路氹專送店)</div>
+                        <div class="store-card-address">路氹射擊路上葡京2樓215-5鋪</div>
+                        <div class="store-btn-group">
+                            <a href="https://www.google.com/maps/place/%E4%B8%8A%E8%91%A1%E4%BA%AC/@22.1445347,113.5699822,1018m/data=!3m1!1e3!4m9!3m8!1s0x34016ffd4caa184b:0xf05ff2c3c3053c06!5m2!4m1!1i2!8m2!3d22.1445298!4d113.5725571!16s%2Fg%2F11fhvx8yqy?entry=ttu&g_ep=EgoyMDI2MDUyMC4wIKXMDSoASAFQAw%3D%3D" target="_blank" class="btn-hud-nav">
+                                Google 地圖導航
+                            </a>
+                        </div>
+                    </div>
+
+                    <div class="store-hud-card" data-map-url="https://www.google.com/maps/place/%E9%87%91%E8%B6%8A/@22.1916348,113.5476926,1017m/data=!3m2!1e3!4b1!4m6!3m5!1s0x34017b09606111b5:0x841296bc5b2a8e72!8m2!3d22.1916299!4d113.5502675!16s%2Fg%2F11v61mb8vn?entry=ttu&g_ep=EgoyMDI2MDUyMC4wIKXMDSoASAFQAw%3D%3D">
+                        <div class="store-card-title">中富大廈店 (友誼店)</div>
+                        <div class="store-card-address">友誼大馬路731號中富大廈地下</div>
+                        <div class="store-btn-group">
+                            <a href="https://www.google.com/maps/place/%E9%87%91%E8%B6%8A/@22.1916348,113.5476926,1017m/data=!3m2!1e3!4b1!4m6!3m5!1s0x34017b09606111b5:0x841296bc5b2a8e72!8m2!3d22.1916299!4d113.5502675!16s%2Fg%2F11v61mb8vn?entry=ttu&g_ep=EgoyMDI2MDUyMC4wIKXMDSoASAFQAw%3D%3D" target="_blank" class="btn-hud-nav">
+                                Google 地圖導航
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p>© 2026 金越越南牛肉粉 Macao. Powered by Pure Premium Core UX.</p>
+    </footer>
+
+    <script>
+        const menuDrawer = document.getElementById('menuDrawer');
+
+        // 餐牌展開摺疊聯動與箭頭旋轉控制
+        document.querySelectorAll('.tab-apple-btn').forEach(button => {
+            button.addEventListener('click', () => {
+                const target = button.getAttribute('data-target');
+
+                if (button.classList.contains('active')) {
+                    button.classList.remove('active');
+                    menuDrawer.classList.remove('is-open');
+                    return;
+                }
+
+                document.querySelectorAll('.tab-apple-btn').forEach(btn => btn.classList.remove('active'));
+                button.classList.add('active');
+
+                document.querySelectorAll('.card-menu').forEach(card => {
+                    if (card.getAttribute('data-category') === target) {
+                        card.style.display = 'flex';
+                    } else {
+                        card.style.display = 'none';
+                    }
+                });
+
+                menuDrawer.classList.add('is-open');
+
+                // 精準滑動定位
+                setTimeout(() => {
+                    button.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }, 150);
+            });
+        });
+
+        // 門店地圖聯動切換
+        const mapFrame = document.getElementById('appleMapFrame');
+        document.querySelectorAll('.store-hud-card').forEach(card => {
+            card.addEventListener('click', (e) => {
+                if (e.target.tagName === 'A' || e.target.closest('a')) return;
+                
+                document.querySelectorAll('.store-hud-card').forEach(c => c.classList.remove('active'));
+                card.classList.add('active');
+                const newMapUrl = card.getAttribute('data-map-url');
+                mapFrame.setAttribute('src', newMapUrl);
+            });
+        });
+    </script>
+
+</body>
+</html>
