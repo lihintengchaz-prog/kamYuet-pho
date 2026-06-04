@@ -44,28 +44,25 @@
         }
 
         body {
-            background-color: var(--apple-dark);
             color: var(--text-light);
             overflow-x: hidden;
             position: relative;
         }
 
         /* 
-         * 背景圖採用 body::before 偽元素，而非直接掛在 body 上。
-         * 原因：background-attachment: fixed 在 iOS Safari 及 Android Chrome 上不被支援，
-         * 會導致背景圖在手機上完全消失。改用 position: fixed 的偽元素後，
-         * 所有裝置皆可正常顯示覆蓋全屏的背景圖。
+         * 背景圖採用獨立 div#site-bg，而非 background-attachment: fixed。
+         * 原因：background-attachment: fixed 在 iOS/Android 上不被支援，
+         * 改用 position: fixed 的獨立圖層，所有裝置皆可正常顯示。
          */
-        body::before {
-            content: '';
+        #site-bg {
             position: fixed;
             top: 0;
             left: 0;
-            width: 100%;
-            height: 100%;
+            width: 100vw;
+            height: 100vh;
             z-index: -1;
             background: linear-gradient(rgba(0, 0, 0, 0.45), rgba(0, 0, 0, 0.75)), url('背景.jpg') center 42% / cover no-repeat;
-            /* 確保 iOS 上渲染正常 */
+            /* iOS 渲染確保 */
             -webkit-transform: translate3d(0, 0, 0);
             transform: translate3d(0, 0, 0);
             will-change: transform;
@@ -635,6 +632,7 @@
     </style>
 </head>
 <body>
+    <div id="site-bg"></div>
 
     <header>
         <div class="logo-area">
